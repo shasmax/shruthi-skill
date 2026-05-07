@@ -1,0 +1,46 @@
+{
+  "meeting_id": "2026-04-30-vendor-ops-sync",
+  "schema_version": "0.1",
+  "started_at": "2026-04-30T14:00:00-07:00",
+  "duration_s": 2710,
+  "participants": [
+    { "name": "Maria Chen", "role": "ops" },
+    { "name": "Sam Patel", "role": "engineering" }
+  ],
+  "items": [
+    {
+      "kind": "feature_request",
+      "speaker": "Maria Chen",
+      "ts": [1834.2, 1851.7],
+      "quote": "we need a vendor onboarding form with a W-9 upload",
+      "intent": "add_form",
+      "confidence": 0.91
+    },
+    {
+      "kind": "decision",
+      "speaker": "Sam Patel",
+      "ts": [2104.1, 2110.0],
+      "quote": "let's go with the existing approval flow for now",
+      "intent": "scope_decision",
+      "confidence": 0.86
+    },
+    {
+      "kind": "action_item",
+      "speaker": "Maria Chen",
+      "ts": [2520.0, 2538.3],
+      "quote": "I'll send the legal team the W-9 template by Friday",
+      "intent": "send_template",
+      "owner": "Maria Chen",
+      "due": "2026-05-02",
+      "confidence": 0.97
+    },
+    {
+      "kind": "schema_change",
+      "speaker": "Sam Patel",
+      "ts": [2601.0, 2607.5],
+      "quote": "we should add a tax_id field on the vendor table",
+      "intent": "add_column",
+      "confidence": 0.88
+    }
+  ]
+}
