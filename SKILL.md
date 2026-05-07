@@ -67,11 +67,17 @@ If the host agent has no scheduling capability at all, **tell the user this clea
 For every event on the user's calendar in the lookahead window (default: next 24 hours):
 
 1. **Skip if the user declined.** Use whatever calendar tool you have (`list_events`, etc.). Look at the user's response status on the event. If it equals `declined` / `declined_attendance` / equivalent, skip the event entirely.
-2. **Find a conference URL** in the event. Look at:
-   - `conferenceData.entryPoints[].uri` (Google Meet)
-   - The event location field
-   - The event description for any URL matching `meet.google.com/`, `zoom.us/j/`, `teams.microsoft.com/`, or `*.zoom.us/`
-   - If there is no conference URL, skip the event (it's an in-person/phone meeting; the bot can't join)
+2. **Find a conference URL** in the event. **Always use the structured JSON form of the event from your calendar tool — not the human-readable text/markdown summary.** Many calendar tools strip URLs from their default text rendering and only expose them in JSON output, so a regex over the text view will find nothing even when a Meet/Zoom link is present.
+
+   Check these fields, in priority order:
+   1. **`hangoutLink`** (top-level on Google Calendar events) — the most reliable Meet field. If present, use it as-is.
+   2. **`conferenceData.entryPoints[]`** — pick the entry where `entryPointType == "video"` and use its `uri`.
+   3. **`location`** — sometimes contains the URL as plain text.
+   4. **`description`** — last resort. Search for the first URL matching `meet.google.com/`, `zoom.us/j/`, `*.zoom.us/`, or `teams.microsoft.com/`.
+
+   If none of these yield a URL, skip the event — it's in-person/phone, and the bot can't join.
+
+   **If your calendar tool returns text-only output by default, switch it to JSON mode (e.g., `--json`, `format: "json"`, or the equivalent flag) before parsing.** Running a regex over a text rendering is the single most common reason this skill silently does nothing.
 3. **Skip if a bot is already scheduled** for this event (check your memory / state for `event_id → bot_id` mapping).
 4. **Schedule the bot** to join at the event's start time:
 
